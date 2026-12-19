@@ -10,7 +10,7 @@ GALERIE = []
 import os as _os
 if _os.environ.get("DEMO_GALERIE"):
     GALERIE = [(f"demo{i}-pred.jpg", f"demo{i}-po.jpg", c, u) for i,(c,u) in enumerate([("Keratin, 50 cm","Кератин, 50 см"),("Nanoplastika, 60 cm","Нанопластика, 60 см"),("Studená rekonstrukce","Холодне відновлення"),("Příkořenový objem","Прикореневий об'єм")],1)]
-GM = "https://www.google.com/maps/place/?q=place_id:ChIJS1pSTvjjE0cRSNUQWe0-EKw"
+GM = "https://www.google.com/maps/search/?api=1&query=VOLKOVA%20beauty%20studio%2C%20N%C3%A1dra%C5%BEn%C3%AD%203315%2F19A%2C%20Ostrava&query_place_id=ChIJS1pSTvjjE0cRSNUQWe0-EKw"
 src = open(__import__("os").path.join(__import__("os").path.dirname(__file__) or ".","src.html"), encoding="utf-8").read()
 
 T = {
