@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://vajdovamartina.github.io/volkova/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vajdovamartina.github.io/volkova/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vajdovamartina.github.io/volkova/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vajdovamartina.github.io/volkova/"/></url>
+  <url><loc>https://vajdovamartina.github.io/volkova/cs/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vajdovamartina.github.io/volkova/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vajdovamartina.github.io/volkova/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vajdovamartina.github.io/volkova/"/></url>
+</urlset>

@@ -58,3 +58,9 @@ Jediný záměrný efekt: zlatá linka pod jménem se při načtení vykreslí z
 
 ## Přístupnost
 Kontrast textu ≥ 4.5:1, zlato jen na linky a text ≥ 24 px. Fokus: 2 px obrys espresso s odsazením 3 px. Dotykové cíle ≥ 44 px. `lang` na přepínaných blocích (cs / uk).
+
+## SEO a jazyky
+- Dvě samostatné stránky: `/volkova/` ukrajinsky (hlavní, x-default) a `/volkova/cs/` česky. Každá má vlastní title, description, canonical, og:locale a JSON-LD HairSalon (adresa, GPS, otevírací doba, telefon, služby, Instagram).
+- Obě se odkazují přes `hreflang` (uk, cs, x-default); přepínač UA | CZ jsou obyčejné odkazy. `sitemap.xml` s jazykovými alternativami a `robots.txt`.
+- Do schválení Alenou je na obou stránkách `noindex, nofollow`. Při spuštění: v `_zdroj/build.py` dát `INDEX = True` (a případně `BASE` na vlastní doménu), spustit `python3 build.py ..` a přidat web do Google Search Console + odkaz na web do Google profilu.
+- Zdroj: `_zdroj/src.html` (obě řeči v jednom souboru), stránky se z něj generují skriptem `_zdroj/build.py`.
