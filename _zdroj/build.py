@@ -4,15 +4,21 @@ from bs4 import BeautifulSoup
 BASE = "https://vajdovamartina.github.io/volkova/"   # při spuštění na vlastní doméně změnit
 INDEX = False                                         # po schválení Alenou přepnout na True
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
+# Galerie před a po: soubory dát do img/galerie/, jeden řádek na dvojici.
+# ("soubor-pred.jpg", "soubor-po.jpg", "popis česky", "popис українською")
+GALERIE = []
+import os as _os
+if _os.environ.get("DEMO_GALERIE"):
+    GALERIE = [(f"demo{i}-pred.jpg", f"demo{i}-po.jpg", c, u) for i,(c,u) in enumerate([("Keratin, 50 cm","Кератин, 50 см"),("Nanoplastika, 60 cm","Нанопластика, 60 см"),("Studená rekonstrukce","Холодне відновлення"),("Příkořenový objem","Прикореневий об'єм")],1)]
 GM = "https://www.google.com/maps/place/?q=place_id:ChIJS1pSTvjjE0cRSNUQWe0-EKw"
 src = open(__import__("os").path.join(__import__("os").path.dirname(__file__) or ".","src.html"), encoding="utf-8").read()
 
 T = {
  "uk": dict(url=BASE, title="Кератин і відновлення волосся Острава | Volkova Beauty Studio",
-   desc="Альона Волкова, Острава: кератин, нанопластика, ботокс волосся, прикореневий об'єм і консультація трихолога. Ціни за довжиною волосся. 5,0 ★ у Google.",
+   desc="Альона Волкова, Острава: кератин, нанопластика, ботокс волосся, прикореневий об'єм і трихологічна консультація. Ціни за довжиною волосся. 5,0 ★ у Google.",
    og="Volkova Beauty Studio · кератин і відновлення волосся в Остраві", locale="uk_UA", alt_locale="cs_CZ",
    nav="Головне меню", lang_group="Мова", banner="Довге гладке блискуче волосся", alena="Альона Волкова",
-   svc=["Кератин","Нанопластика","Ботокс волосся","Холодне відновлення","Прикореневий об'єм","Консультація трихолога"]),
+   svc=["Кератин","Нанопластика","Ботокс волосся","Холодне відновлення","Прикореневий об'єм","Трихологічна консультація"]),
  "cs": dict(url=BASE+"cs/", title="Keratin a obnova vlasů Ostrava | Volkova Beauty Studio",
    desc="Alena Volkova, Ostrava: keratin, nanoplastika, botox vlasů, objem od kořínků a trichologická konzultace. Ceník podle délky vlasů. Hodnocení 5,0 na Google.",
    og="Volkova Beauty Studio · keratin a obnova vlasů v Ostravě", locale="cs_CZ", alt_locale="uk_UA",
@@ -85,6 +91,17 @@ for l in ("uk","cs"):
     s = s.replace('alt="Alena Volkova"', f'alt="{t["alena"]}"')
     s = s.replace('html[data-l="cs"] [lang="uk"],html[data-l="uk"] [lang="cs"]:not(html){display:none!important}\n','')
     soup = BeautifulSoup(s, "html.parser")
+    box = soup.select_one("[data-galerie]")
+    if GALERIE:
+        lab = ("до","після") if l=="uk" else ("před","po")
+        html_p = "".join(f'<figure class="par"><div class="dvojice"><div><img src="{pre}img/galerie/{a}" alt="{lab[0]}: {u if l=='uk' else c}" loading="lazy" width="800" height="1000"><span>{lab[0]}</span></div><div><img src="{pre}img/galerie/{b_}" alt="{lab[1]}: {u if l=='uk' else c}" loading="lazy" width="800" height="1000"><span>{lab[1]}</span></div></div><figcaption>{u if l=='uk' else c}</figcaption></figure>' for a,b_,c,u in GALERIE)
+        box.append(BeautifulSoup(html_p, "html.parser"))
+        del box["data-galerie"]
+        soup.select_one(".galerie-prazdna").decompose()
+        nav = soup.select_one(".menu a[href='#cenik']")
+        nav.insert_after(BeautifulSoup(f' <a href="#galerie">{"До і після" if l=="uk" else "Před a po"}</a>', "html.parser"))
+    else:
+        box.decompose()
     for el in soup.select(f'body [lang="{other}"]'):
         if (el.name == "a" and el.get("hreflang")) or el.has_attr("data-keep"):  # přepínač a cizojazyčné citace nechat
             continue

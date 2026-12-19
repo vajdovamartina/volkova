@@ -64,3 +64,6 @@ Kontrast textu ≥ 4.5:1, zlato jen na linky a text ≥ 24 px. Fokus: 2 px obrys
 - Obě se odkazují přes `hreflang` (uk, cs, x-default); přepínač UA | CZ jsou obyčejné odkazy. `sitemap.xml` s jazykovými alternativami a `robots.txt`.
 - Do schválení Alenou je na obou stránkách `noindex, nofollow`. Při spuštění: v `_zdroj/build.py` dát `INDEX = True` (a případně `BASE` na vlastní doménu), spustit `python3 build.py ..` a přidat web do Google Search Console + odkaz na web do Google profilu.
 - Zdroj: `_zdroj/src.html` (obě řeči v jednom souboru), stránky se z něj generují skriptem `_zdroj/build.py`.
+
+## Galerie před a po
+Sekce `#galerie` je připravená. Bez fotek ukazuje štítek „k doplnění“. Fotky (ideálně 800×1000, stejný úhel a světlo) dát do `img/galerie/` a do `GALERIE` v `_zdroj/build.py` zapsat dvojice `("x-pred.jpg","x-po.jpg","popis česky","опис українською")`. Po sestavení se galerie zobrazí (na mobilu jako vodorovný posun) a do menu přibude odkaz „Před a po / До і після“.

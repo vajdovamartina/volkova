@@ -48,6 +48,7 @@ a:hover{color:var(--vino)}
 ::selection{background:var(--espresso);color:var(--bila)}
 :focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
 html[data-l="uk"] :is(h2,.miry,.rok){text-transform:uppercase}
+html[data-l="uk"] :is(.miry small,.rok span){text-transform:none}
 html[data-l="cs"] [lang="uk"],html[data-l="uk"] [lang="cs"]:not(html){display:none!important}
 
 .koncept{background:var(--espresso);color:var(--bila);font-size:.8125rem;text-align:center;padding:6px 16px;letter-spacing:.02em}
@@ -167,6 +168,18 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 .nebo{margin-top:16px;color:var(--taupe)}
 .nebo a{color:var(--espresso)}
 
+
+/* galerie před a po */
+.pary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;margin-top:40px}
+.par{margin:0}
+.dvojice{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dvojice div{position:relative}
+.dvojice img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--pisek)}
+.dvojice span{position:absolute;left:8px;top:8px;background:var(--papir);color:var(--espresso);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+.par figcaption{margin-top:12px;color:var(--taupe);font-size:.9375rem}
+.galerie-prazdna{margin-top:32px;max-width:62ch;color:var(--taupe)}
+.stitek{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--vino);border:1px solid var(--vino);padding:6px 10px;line-height:1.2;margin-right:8px;vertical-align:.1em}
+
 /* mobilní lišta */
 .lista{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--papir);border-top:1px solid rgba(51,38,31,.2);display:none;transition:transform 220ms var(--ease)}
 .lista .btn{width:100%;justify-content:center}
@@ -187,6 +200,8 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
   .konz ul{columns:1}
   .objem .obsah,.ja .obsah,.kontakt .obsah{grid-template-columns:1fr;gap:40px}
   .citace{grid-template-columns:1fr}
+  .pary{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-right:calc(-1 * var(--okraj));padding-right:var(--okraj);scrollbar-width:none}
+  .par{flex:0 0 86%;scroll-snap-align:start}
   .ja img{max-width:none}
   .lista{display:block}
   footer{padding-bottom:104px}
@@ -218,7 +233,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 <header class="uvod" id="uvod">
   <div class="horni">
   <nav class="menu" aria-label="Hlavní menu">
-    <a href="#postup" class="skryt-m"><span lang="cs">Jak to probíhá</span><span lang="uk">Як це відбувається</span></a>
+    <a href="#postup" class="skryt-m"><span lang="cs">Jak to probíhá</span><span lang="uk">Як я працюю</span></a>
     <a href="#cenik"><span lang="cs">Ceník</span><span lang="uk">Ціни</span></a>
     <a href="#kontakt"><span lang="cs">Objednání</span><span lang="uk">Запис</span></a>
     <span class="jazyk" role="group" aria-label="Мова / Jazyk"><button type="button" data-jazyk="uk" aria-pressed="true">UA</button><button type="button" data-jazyk="cs" aria-pressed="false">CZ</button></span>
@@ -229,7 +244,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
     <div class="znacka">
       <h1>VOLKOVA<span class="linka" aria-hidden="true"></span><span class="studio">beauty studio</span></h1>
       <p class="obor" lang="cs">KERATIN <i aria-hidden="true">•</i> BOTOX <i class="tecka-m" aria-hidden="true">•</i><br class="br-m"> NANOPLASTIKA <i aria-hidden="true">•</i> PÉČE O VLASY</p>
-      <p class="obor" lang="uk">КЕРАТИН <i aria-hidden="true">•</i> БОТОКС <i class="tecka-m" aria-hidden="true">•</i><br class="br-m"> НАНОПЛАСТИКА <i aria-hidden="true">•</i> ДОГЛЯД</p>
+      <p class="obor" lang="uk">КЕРАТИН <i aria-hidden="true">•</i> БОТОКС <i class="tecka-m" aria-hidden="true">•</i><br class="br-m"> НАНОПЛАСТИКА <i aria-hidden="true">•</i> ДОГЛЯД ЗА ВОЛОССЯМ</p>
       <div class="akce">
         <a class="btn" href="https://ig.me/m/volkova_beauty_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span lang="cs">Napsat Aleně na Instagram</span><span lang="uk">Написати Альоні в Instagram</span></a>
         <a class="hodnoceni" href="https://www.google.com/maps/place/?q=place_id:ChIJS1pSTvjjE0cRSNUQWe0-EKw" target="_blank" rel="noopener"><b>5,0</b> <span aria-hidden="true">★</span> <span lang="cs">31 recenzí na Google · Ostrava</span><span lang="uk">31 відгук у Google · Острава</span></a>
@@ -244,17 +259,17 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
     <h2 id="h-postup"><span lang="cs">Nejdřív vaše vlasy, pak procedura</span><span lang="uk">Спершу ваше волосся, потім процедура</span></h2>
     <blockquote class="veta">
       <p lang="cs">„Než se pustíme do jakékoliv procedury, chci nejdřív poznat vaše vlasy.“</p>
-      <p lang="uk">«Перш ніж почати будь-яку процедуру, я хочу спершу познайомитися з вашим волоссям.»</p>
+      <p lang="uk">«Перш ніж починати будь-яку процедуру, я хочу познайомитися з вашим волоссям.»</p>
       <cite><span lang="cs">Alena Volkova</span><span lang="uk">Альона Волкова</span></cite>
     </blockquote>
     <p class="pod" style="margin-top:24px"><span lang="cs">Každé vlasy jsou jiné a každé potřebují něco jiného.</span><span lang="uk">Кожне волосся інше, і кожному потрібне щось своє.</span></p>
     <ol class="kroky">
-      <li><b aria-hidden="true">1</b><h3><span lang="cs">Poznám vaše vlasy</span><span lang="uk">Знайомлюся з вашим волоссям</span></h3><p><span lang="cs">Jejich aktuální stav, historii péče a hlavně výsledek, kterého chcete dosáhnout.</span><span lang="uk">Його теперішній стан, історію догляду і передусім результат, якого ви хочете досягти.</span></p></li>
+      <li><b aria-hidden="true">1</b><h3><span lang="cs">Poznám vaše vlasy</span><span lang="uk">Знайомлюся з волоссям</span></h3><p><span lang="cs">Jejich aktuální stav, historii péče a hlavně výsledek, kterého chcete dosáhnout.</span><span lang="uk">Дивлюся на його стан, питаю про попередній догляд і, головне, про результат, який ви хочете отримати.</span></p></li>
       <li><b aria-hidden="true">2</b><h3><span lang="cs">Vybereme péči</span><span lang="uk">Підбираємо догляд</span></h3><p><span lang="cs">Někdy je to keratin, jindy kolagen nebo jiný typ péče.</span><span lang="uk">Іноді це кератин, іноді колаген або інший вид догляду.</span></p></li>
-      <li><b aria-hidden="true">3</b><h3><span lang="cs">Procedura</span><span lang="uk">Процедура</span></h3><p><span lang="cs">Úpravu konečků k proceduře máte zdarma.</span><span lang="uk">Підрівнювання кінчиків до процедури безкоштовно.</span></p></li>
+      <li><b aria-hidden="true">3</b><h3><span lang="cs">Procedura</span><span lang="uk">Процедура</span></h3><p><span lang="cs">Úpravu konečků k proceduře máte zdarma.</span><span lang="uk">Підрівнювання кінчиків разом із процедурою безкоштовне.</span></p></li>
     </ol>
     <div class="konz">
-      <h3><span lang="cs">Trichologická konzultace</span><span lang="uk">Консультація трихолога</span> <span class="cas">· 60 <span lang="cs">min</span><span lang="uk">хв</span></span></h3>
+      <h3><span lang="cs">Trichologická konzultace</span><span lang="uk">Трихологічна консультація</span> <span class="cas">· 60 <span lang="cs">min</span><span lang="uk">хв</span></span></h3>
       <p class="cena">500 Kč</p>
       <ul lang="cs">
         <li>vyšetření pokožky hlavy trichoskopem</li>
@@ -265,7 +280,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
       <ul lang="uk">
         <li>обстеження шкіри голови трихоскопом</li>
         <li>оцінка стану волосся</li>
-        <li>рекомендація відповідної процедури</li>
+        <li>підбір відповідної процедури</li>
         <li>підбір домашнього догляду</li>
       </ul>
     </div>
@@ -279,23 +294,32 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
     <table class="tab">
       <thead><tr>
         <th scope="col"><span lang="cs" style="display:inline;font:inherit;color:inherit">Délka vlasů</span><span lang="uk" style="display:inline;font:inherit;color:inherit">Довжина волосся</span></th>
-        <th scope="col" class="pruh"><span lang="cs" style="display:inline;font:inherit;color:inherit">Keratin / Botox / Kolagen</span><span lang="uk" style="display:inline;font:inherit;color:inherit">Кератин / Ботокс / Колаген</span><span lang="cs">Obnova, hladkost, lesk a ochrana vlasů</span><span lang="uk">Відновлення, гладкість, блиск і захист</span></th>
-        <th scope="col" class="pruh"><span lang="cs" style="display:inline;font:inherit;color:inherit">Nanoplastika</span><span lang="uk" style="display:inline;font:inherit;color:inherit">Нанопластика</span><span lang="cs">Dlouhodobé vyhlazení a disciplína vlasů</span><span lang="uk">Довготривале вирівнювання і слухняність</span></th>
+        <th scope="col" class="pruh"><span lang="cs" style="display:inline;font:inherit;color:inherit">Keratin / Botox / Kolagen</span><span lang="uk" style="display:inline;font:inherit;color:inherit">Кератин / Ботокс / Колаген</span><span lang="cs">Obnova, hladkost, lesk a ochrana vlasů</span><span lang="uk">Відновлення, гладкість, блиск і захист волосся</span></th>
+        <th scope="col" class="pruh"><span lang="cs" style="display:inline;font:inherit;color:inherit">Nanoplastika</span><span lang="uk" style="display:inline;font:inherit;color:inherit">Нанопластика</span><span lang="cs">Dlouhodobé vyhlazení a disciplína vlasů</span><span lang="uk">Довготривале вирівнювання, слухняне волосся</span></th>
       </tr></thead>
       <tbody>
-        <tr><th scope="row">30 cm</th><td>2 200 Kč</td><td>2 400 Kč</td></tr>
-        <tr><th scope="row">40 cm</th><td>2 400 Kč</td><td>2 600 Kč</td></tr>
-        <tr><th scope="row">50 cm</th><td>2 600 Kč</td><td>2 800 Kč</td></tr>
-        <tr><th scope="row">60 cm</th><td>2 800 Kč</td><td>3 000 Kč</td></tr>
+        <tr><th scope="row"><span lang="cs">30 cm</span><span lang="uk">30 см</span></th><td>2 200 Kč</td><td>2 400 Kč</td></tr>
+        <tr><th scope="row"><span lang="cs">40 cm</span><span lang="uk">40 см</span></th><td>2 400 Kč</td><td>2 600 Kč</td></tr>
+        <tr><th scope="row"><span lang="cs">50 cm</span><span lang="uk">50 см</span></th><td>2 600 Kč</td><td>2 800 Kč</td></tr>
+        <tr><th scope="row"><span lang="cs">60 cm</span><span lang="uk">60 см</span></th><td>2 800 Kč</td><td>3 000 Kč</td></tr>
       </tbody>
     </table>
     <p class="vyber"><span lang="cs">Nevíte, co z toho vybrat? Proto začínám <a href="#postup">konzultací</a>.</span><span lang="uk">Не знаєте, що обрати? Саме тому я починаю з <a href="#postup">консультації</a>.</span></p>
     <ul class="dalsi">
       <li><h3><span lang="cs">Studená rekonstrukce</span><span lang="uk">Холодне відновлення</span></h3><p><span lang="cs">Intenzivní obnova a posílení struktury vlasů, 30–60 cm</span><span lang="uk">Інтенсивне відновлення і зміцнення структури волосся, 30–60 см</span></p><span class="cena"><span lang="cs">od</span><span lang="uk">від</span> 1 500 Kč</span></li>
-      <li><h3><span lang="cs">Příkořenový objem</span><span lang="uk">Прикореневий об'єм</span><span class="nove"><span lang="cs">NOVĚ</span><span lang="uk">НОВЕ</span></span></h3><p><span lang="cs">Dlouhodobý objem, lehkost a tvar účesu</span><span lang="uk">Довготривалий об'єм, легкість і форма зачіски</span></p><span class="cena"><span lang="cs">od</span><span lang="uk">від</span> 2 000 Kč</span></li>
-      <li><h3><span lang="cs">Úprava konečků</span><span lang="uk">Підрівнювання кінчиків</span></h3><p><span lang="cs">K proceduře zdarma</span><span lang="uk">До процедури безкоштовно</span></p><span class="cena">300 Kč</span></li>
+      <li><h3><span lang="cs">Příkořenový objem</span><span lang="uk">Прикореневий об'єм</span><span class="nove"><span lang="cs">NOVĚ</span><span lang="uk">НОВИНКА</span></span></h3><p><span lang="cs">Dlouhodobý objem, lehkost a tvar účesu</span><span lang="uk">Довготривалий об'єм, легкість і форма зачіски</span></p><span class="cena"><span lang="cs">od</span><span lang="uk">від</span> 2 000 Kč</span></li>
+      <li><h3><span lang="cs">Úprava konečků</span><span lang="uk">Підрівнювання кінчиків</span></h3><p><span lang="cs">K proceduře zdarma</span><span lang="uk">Разом із процедурою безкоштовно</span></p><span class="cena">300 Kč</span></li>
       <li><h3><span lang="cs">Hustota vlasů</span><span lang="uk">Густота волосся</span></h3><p><span lang="cs">Příplatek k ceně práce</span><span lang="uk">Доплата до вартості роботи</span></p><span class="cena">+200–400 Kč</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="galerie" class="galerie" aria-labelledby="h-galerie">
+  <div class="obsah">
+    <h2 id="h-galerie"><span lang="cs">Před a po</span><span lang="uk">До і після</span></h2>
+    <p class="pod"><span lang="cs">Skutečné výsledky ze studia.</span><span lang="uk">Справжні результати зі студії.</span></p>
+    <div class="pary" data-galerie></div>
+    <p class="galerie-prazdna"><span class="stitek"><span lang="cs">K DOPLNĚNÍ</span><span lang="uk">ДОДАТИ</span></span> <span lang="cs">Sem patří fotky vašich výsledků před a po, ideálně 3 až 6 dvojic (stejný úhel a světlo, bez obličeje nebo se souhlasem klientky).</span><span lang="uk">Тут будуть ваші фото до і після, найкраще 3–6 пар (з однаковим ракурсом і світлом, без обличчя або зі згодою клієнтки).</span></p>
   </div>
 </section>
 
@@ -303,7 +327,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
   <div class="obsah">
     <div>
       <h2 id="h-objem"><span lang="cs">Objem od kořínků</span><span lang="uk">Об'єм від коренів</span></h2>
-      <p class="pod"><span lang="cs">Pro zplihlé vlasy, které se lepí k hlavě a rychle ztrácejí tvar.</span><span lang="uk">Для волосся, яке прилягає до голови і швидко втрачає форму.</span></p>
+      <p class="pod"><span lang="cs">Pro zplihlé vlasy, které se lepí k hlavě a rychle ztrácejí tvar.</span><span lang="uk">Для волосся без об'єму, яке прилягає до голови і швидко втрачає форму.</span></p>
       <ul class="body" lang="cs">
         <li>Přirozený objem od kořínků</li>
         <li>Vlasy nejsou připlácnuté k hlavě</li>
@@ -319,7 +343,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
     </div>
     <div>
       <p class="miry"><span lang="cs">až 4 měsíce</span><span lang="uk">до 4 місяців</span><small><span lang="cs">tak dlouho objem vydrží · od 2 000 Kč</span><span lang="uk">стільки тримається об'єм · від 2 000 Kč</span></small></p>
-      <a class="btn" href="https://ig.me/m/volkova_beauty_studio" target="_blank" rel="noopener"><span lang="cs">Zeptat se na termín</span><span lang="uk">Запитати про дату</span></a>
+      <a class="btn" href="https://ig.me/m/volkova_beauty_studio" target="_blank" rel="noopener"><span lang="cs">Zeptat se na termín</span><span lang="uk">Записатися</span></a>
     </div>
   </div>
 </section>
@@ -331,8 +355,8 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
       <h2 id="h-ja"><span lang="cs">Alena Volkova</span><span lang="uk">Альона Волкова</span></h2>
       <p class="pod"><span lang="cs">Keratin, nanoplastika, botox vlasů, trichologie a péče o pokožku hlavy</span><span lang="uk">Кератин, нанопластика, ботокс волосся, трихологія і догляд за шкірою голови</span></p>
       <p class="txt"><span lang="cs">Začínala jsem v roce 2014 doma, pak v salonu, nějakou dobu při dvou zaměstnáních naráz. Dnes mám vlastní studio v Ostravě a vím, co vaše vlasy potřebují.</span><span lang="uk">Я починала у 2014 році вдома, потім працювала в салоні, якийсь час на двох роботах одночасно. Сьогодні маю власну студію в Остраві і знаю, що потрібно вашому волоссю.</span></p>
-      <p class="txt kurz"><span lang="cs">Online mám i minikurz <a href="https://av555439.systeme.io/hair-care-course" target="_blank" rel="noopener">Domácí péče o vlasy</a> (v ukrajinštině): jak poznat potřeby pokožky hlavy a vybrat správnou domácí péči.</span><span lang="uk">Також маю онлайн-мінікурс <a href="https://av555439.systeme.io/hair-care-course" target="_blank" rel="noopener">«Домашній догляд за волоссям»</a>: як зрозуміти потреби шкіри голови та правильно підібрати домашній догляд.</span></p>
-      <p class="rok">2014<span><span lang="cs">první vlasy doma · dnes 10+ let praxe</span><span lang="uk">перше волосся вдома · понад 10 років досвіду</span></span></p>
+      <p class="txt kurz"><span lang="cs">Online mám i minikurz <a href="https://av555439.systeme.io/hair-care-course" target="_blank" rel="noopener">Domácí péče o vlasy</a> (v ukrajinštině): jak poznat potřeby pokožky hlavy a vybrat správnou domácí péči.</span><span lang="uk">А ще в мене є онлайн-мінікурс <a href="https://av555439.systeme.io/hair-care-course" target="_blank" rel="noopener">«Домашній догляд за волоссям»</a>: як зрозуміти потреби шкіри голови та правильно підібрати домашній догляд.</span></p>
+      <p class="rok">2014<span><span lang="cs">první klientky doma · dnes 10+ let praxe</span><span lang="uk">перші клієнтки вдома · понад 10 років досвіду</span></span></p>
     </div>
   </div>
 </section>
@@ -355,7 +379,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
       <li><blockquote lang="cs" data-keep>„Keratin dopadl perfektně, vlasy jsou krásné, hladké a upravené.“</blockquote><p>Yelyzaveta K.</p></li>
       <li><blockquote lang="cs" data-keep>„Chodím sem už delší dobu a pokaždé odcházím s krásnými vlasy a skvělou náladou.“</blockquote><p>Дарина П.</p></li>
     </ul>
-    <p class="zdroj"><span lang="cs">Úryvky z veřejných recenzí na Google Mapách. Studio je neupravuje ani neověřuje.</span><span lang="uk">Уривки з публічних відгуків у Google Maps. Студія їх не редагує і не перевіряє.</span></p>
+    <p class="zdroj"><span lang="cs">Úryvky z veřejných recenzí na Google Mapách. Studio je neupravuje ani neověřuje.</span><span lang="uk">Уривки з публічних відгуків на Google Картах. Студія їх не редагує і не перевіряє.</span></p>
   </div>
 </section>
 
@@ -363,16 +387,16 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
   <div class="obsah">
     <div>
       <h2 id="h-kontakt"><span lang="cs">Objednání</span><span lang="uk">Запис</span></h2>
-      <p class="pod"><span lang="cs">Pro objednání mi napište do zpráv na Instagramu.</span><span lang="uk">Для запису напишіть мені в повідомлення в Instagram.</span></p>
+      <p class="pod"><span lang="cs">Pro objednání mi napište do zpráv na Instagramu.</span><span lang="uk">Щоб записатися, напишіть мені в Direct в Instagram.</span></p>
       <a class="btn" href="https://ig.me/m/volkova_beauty_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span lang="cs">Napsat Aleně</span><span lang="uk">Написати Альоні</span></a>
       <p class="nebo"><span lang="cs">nebo zavolejte</span><span lang="uk">або зателефонуйте</span> <a href="tel:+420776849842">776 849 842</a></p>
     </div>
     <dl>
       <dt><span lang="cs">Adresa</span><span lang="uk">Адреса</span></dt><dd><a href="https://www.google.com/maps/place/?q=place_id:ChIJS1pSTvjjE0cRSNUQWe0-EKw" target="_blank" rel="noopener">Nádražní 3315/19A<br>702 00 Moravská Ostrava</a></dd>
       <dt><span lang="cs">Telefon</span><span lang="uk">Телефон</span></dt><dd><a href="tel:+420776849842">776 849 842</a></dd>
-      <dt><span lang="cs">Otevřeno</span><span lang="uk">Години</span></dt><dd><span lang="cs">po–so 9:00–19:00<br>neděle zavřeno</span><span lang="uk">пн–сб 9:00–19:00<br>неділя вихідний</span></dd>
+      <dt><span lang="cs">Otevřeno</span><span lang="uk">Години роботи</span></dt><dd><span lang="cs">po–so 9:00–19:00<br>neděle zavřeno</span><span lang="uk">пн–сб 9:00–19:00<br>неділя: вихідний</span></dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/volkova_beauty_studio/" target="_blank" rel="noopener">@volkova_beauty_studio</a></dd>
-      <dt><span lang="cs">Jazyk</span><span lang="uk">Мова</span></dt><dd><span lang="cs">čeština, ukrajinština</span><span lang="uk">чеська, українська</span></dd>
+      <dt><span lang="cs">Jazyk</span><span lang="uk">Мови</span></dt><dd><span lang="cs">čeština, ukrajinština</span><span lang="uk">українська, чеська</span></dd>
     </dl>
   </div>
 </section>
@@ -380,7 +404,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 
 <footer>
   <span>Volkova Beauty Studio · Ostrava</span>
-  <span><span lang="cs">Provozovatel: jméno a IČO k doplnění</span><span lang="uk">Власник: ім'я та IČO додати</span></span>
+  <span><span lang="cs">Provozovatel: jméno a IČO k doplnění</span><span lang="uk">Власниця: ім'я та IČO (додати)</span></span>
   <span><span lang="cs">Fotky: Volkova Beauty Studio</span><span lang="uk">Фото: Volkova Beauty Studio</span></span>
 </footer>
 

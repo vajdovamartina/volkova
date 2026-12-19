@@ -61,6 +61,7 @@ a:hover{color:var(--vino)}
 ::selection{background:var(--espresso);color:var(--bila)}
 :focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
 html[data-l="uk"] :is(h2,.miry,.rok){text-transform:uppercase}
+html[data-l="uk"] :is(.miry small,.rok span){text-transform:none}
 
 .koncept{background:var(--espresso);color:var(--bila);font-size:.8125rem;text-align:center;padding:6px 16px;letter-spacing:.02em}
 
@@ -179,6 +180,18 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 .nebo{margin-top:16px;color:var(--taupe)}
 .nebo a{color:var(--espresso)}
 
+
+/* galerie před a po */
+.pary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;margin-top:40px}
+.par{margin:0}
+.dvojice{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dvojice div{position:relative}
+.dvojice img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--pisek)}
+.dvojice span{position:absolute;left:8px;top:8px;background:var(--papir);color:var(--espresso);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+.par figcaption{margin-top:12px;color:var(--taupe);font-size:.9375rem}
+.galerie-prazdna{margin-top:32px;max-width:62ch;color:var(--taupe)}
+.stitek{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--vino);border:1px solid var(--vino);padding:6px 10px;line-height:1.2;margin-right:8px;vertical-align:.1em}
+
 /* mobilní lišta */
 .lista{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--papir);border-top:1px solid rgba(51,38,31,.2);display:none;transition:transform 220ms var(--ease)}
 .lista .btn{width:100%;justify-content:center}
@@ -199,6 +212,8 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
   .konz ul{columns:1}
   .objem .obsah,.ja .obsah,.kontakt .obsah{grid-template-columns:1fr;gap:40px}
   .citace{grid-template-columns:1fr}
+  .pary{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-right:calc(-1 * var(--okraj));padding-right:var(--okraj);scrollbar-width:none}
+  .par{flex:0 0 86%;scroll-snap-align:start}
   .ja img{max-width:none}
   .lista{display:block}
   footer{padding-bottom:104px}
@@ -287,10 +302,10 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 <th class="pruh" scope="col"><span style="display:inline;font:inherit;color:inherit">Nanoplastika</span><span>Dlouhodobé vyhlazení a disciplína vlasů</span></th>
 </tr></thead>
 <tbody>
-<tr><th scope="row">30 cm</th><td>2 200 Kč</td><td>2 400 Kč</td></tr>
-<tr><th scope="row">40 cm</th><td>2 400 Kč</td><td>2 600 Kč</td></tr>
-<tr><th scope="row">50 cm</th><td>2 600 Kč</td><td>2 800 Kč</td></tr>
-<tr><th scope="row">60 cm</th><td>2 800 Kč</td><td>3 000 Kč</td></tr>
+<tr><th scope="row"><span>30 cm</span></th><td>2 200 Kč</td><td>2 400 Kč</td></tr>
+<tr><th scope="row"><span>40 cm</span></th><td>2 400 Kč</td><td>2 600 Kč</td></tr>
+<tr><th scope="row"><span>50 cm</span></th><td>2 600 Kč</td><td>2 800 Kč</td></tr>
+<tr><th scope="row"><span>60 cm</span></th><td>2 800 Kč</td><td>3 000 Kč</td></tr>
 </tbody>
 </table>
 <p class="vyber"><span>Nevíte, co z toho vybrat? Proto začínám <a href="#postup">konzultací</a>.</span></p>
@@ -300,6 +315,14 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 <li><h3><span>Úprava konečků</span></h3><p><span>K proceduře zdarma</span></p><span class="cena">300 Kč</span></li>
 <li><h3><span>Hustota vlasů</span></h3><p><span>Příplatek k ceně práce</span></p><span class="cena">+200–400 Kč</span></li>
 </ul>
+</div>
+</section>
+<section aria-labelledby="h-galerie" class="galerie" id="galerie">
+<div class="obsah">
+<h2 id="h-galerie"><span>Před a po</span></h2>
+<p class="pod"><span>Skutečné výsledky ze studia.</span></p>
+
+<p class="galerie-prazdna"><span class="stitek"><span>K DOPLNĚNÍ</span></span> <span>Sem patří fotky vašich výsledků před a po, ideálně 3 až 6 dvojic (stejný úhel a světlo, bez obličeje nebo se souhlasem klientky).</span></p>
 </div>
 </section>
 <section aria-labelledby="h-objem" class="objem">
@@ -329,7 +352,7 @@ footer{padding:32px var(--okraj);font-size:.875rem;color:var(--taupe);display:fl
 <p class="pod"><span>Keratin, nanoplastika, botox vlasů, trichologie a péče o pokožku hlavy</span></p>
 <p class="txt"><span>Začínala jsem v roce 2014 doma, pak v salonu, nějakou dobu při dvou zaměstnáních naráz. Dnes mám vlastní studio v Ostravě a vím, co vaše vlasy potřebují.</span></p>
 <p class="txt kurz"><span>Online mám i minikurz <a href="https://av555439.systeme.io/hair-care-course" rel="noopener" target="_blank">Domácí péče o vlasy</a> (v ukrajinštině): jak poznat potřeby pokožky hlavy a vybrat správnou domácí péči.</span></p>
-<p class="rok">2014<span><span>první vlasy doma · dnes 10+ let praxe</span></span></p>
+<p class="rok">2014<span><span>první klientky doma · dnes 10+ let praxe</span></span></p>
 </div>
 </div>
 </section>
